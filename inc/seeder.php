@@ -181,6 +181,15 @@ function stayora_seed_missing_requirements() {
 	return $missing;
 }
 
+// Only one request may seed at a time; concurrent page loads otherwise create duplicate posts and images.
+function stayora_seed_lock() {
+	if ( add_option( 'stayora_seed_lock', time(), '', false ) ) { return true; }
+	$locked_at = (int) get_option( 'stayora_seed_lock' );
+	if ( $locked_at && time() - $locked_at < 600 ) { return false; }
+	update_option( 'stayora_seed_lock', time(), false );
+	return true;
+}
+
 add_action( 'admin_notices', static function () {
 	if ( ! current_user_can( 'manage_options' ) || STAYORA_SEED_VERSION === get_option( 'stayora_seed_version' ) ) { return; }
 	$missing = get_option( 'stayora_seed_missing' );
@@ -198,8 +207,9 @@ add_action( 'init', static function () {
 	delete_option( 'stayora_seed_missing' );
 	// Mark pending before work starts so an interrupted run resumes on the next request.
 	update_option( 'stayora_seed_pending', STAYORA_SEED_VERSION, false );
+	if ( ! stayora_seed_lock() ) { return; }
 	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 300 ); }
-	$home = stayora_seed_page( 'home', 'Home', array( 'home-hero','home-welcome','home-rooms','home-services','home-events','home-gallery','home-stories' ) );
+	$home = stayora_seed_page( 'home', 'Home', array( 'home-hero','home-welcome','home-gallery','home-rooms','home-services','home-events','home-stories' ) );
 	stayora_seed_page( 'about', 'About', array( 'about-hero','about-intro','about-panorama','about-story','about-values' ) );
 	stayora_seed_page( 'services', 'Services', array( 'services-hero','services-list' ) );
 	stayora_seed_page( 'contact', 'Contact', array( 'contact-page' ) );
@@ -209,6 +219,7 @@ add_action( 'init', static function () {
 		update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', (int) $home ); update_option( 'page_for_posts', (int) $blog );
 		update_option( 'stayora_seed_version', STAYORA_SEED_VERSION, false ); delete_option( 'stayora_seed_pending' ); flush_rewrite_rules();
 	}
+	delete_option( 'stayora_seed_lock' );
 }, 99 );
 
 function stayora_seed_posts() {
@@ -259,7 +270,9 @@ add_action( 'init', static function () {
 	if ( STAYORA_SEED_VERSION !== get_option( 'stayora_seed_version' ) ) { return; }
 	if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'kadence/advancedgallery' ) ) { return; }
 	if ( ! is_readable( get_theme_file_path( 'assets/images/stories/stayora-story-1.png' ) ) ) { return; }
+	if ( ! stayora_seed_lock() ) { return; }
 	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 300 ); }
 	stayora_seed_posts();
 	update_option( 'stayora_seed_posts_version', '1', false );
+	delete_option( 'stayora_seed_lock' );
 }, 100 );
