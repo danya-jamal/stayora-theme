@@ -22,3 +22,4 @@ require_once __DIR__ . '/inc/service-icon-bindings.php';
 require_once __DIR__ . '/inc/rooms.php';
 require_once __DIR__ . '/inc/search.php';
 require_once __DIR__ . '/inc/seeder.php';
+require_once __DIR__ . '/inc/seed-repair.php';
