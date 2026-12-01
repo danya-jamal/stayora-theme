@@ -47,6 +47,14 @@ img { max-width: 100%; height: auto; }
 .stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
   color: var(--wp--preset--color--primary);
 }
+/* Mobile burger menu panel */
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open { padding: var(--wp--preset--spacing--24); }
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close { top: var(--wp--preset--spacing--24); right: var(--wp--preset--spacing--24); color: var(--wp--preset--color--primary); }
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content { padding-top: var(--wp--preset--spacing--64); }
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 0; width: 100%; align-items: stretch; }
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { width: 100%; border-bottom: 1px solid var(--wp--preset--color--gray-400); }
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content { display: block; width: 100%; padding: var(--wp--preset--spacing--16) 0; font-family: var(--wp--preset--font-family--display); font-size: 28px; line-height: 1.25; }
+.stayora-nav-part .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content:hover { color: var(--wp--preset--color--secondary); text-decoration: none; }
 .stayora-header-inner > .stayora-header-logo { grid-column:1; grid-row:1; justify-self:start; width:132px; margin:0; }
 .stayora-header-logo img { display: block; width: 100%; height: auto; aspect-ratio: 840 / 297; object-fit: contain; }
 .stayora-header-actions {

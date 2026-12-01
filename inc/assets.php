@@ -158,8 +158,11 @@ add_filter( 'render_block', function ( $html, $block ) {
 	if ( ! isset( $parts[ $slug ] ) ) { return $html; }
 	$markup = file_get_contents( get_theme_file_path( 'parts/' . $slug . '.html' ) );
 	if ( false === $markup ) { return $html; }
-	$tag = $parts[ $slug ];
-	return '<' . $tag . ' class="wp-block-template-part">' . do_blocks( $markup ) . '</' . $tag . '>';
+	// Keep the block's own wrapper settings (e.g. the header's "stayora-nav-part" class, which drives
+	// the mobile burger menu) and run shortcodes as core's template-part block does.
+	$tag = tag_escape( $block['attrs']['tagName'] ?? $parts[ $slug ] );
+	$class = trim( 'wp-block-template-part ' . ( $block['attrs']['className'] ?? '' ) );
+	return '<' . $tag . ' class="' . esc_attr( $class ) . '">' . do_shortcode( do_blocks( $markup ) ) . '</' . $tag . '>';
 }, 10, 2 );
 
 /** Discover above-the-fold fonts before CSS parsing to prevent a late type-size swap. */
