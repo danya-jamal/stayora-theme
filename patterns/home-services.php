@@ -12,5 +12,5 @@ $intro = stayora_pattern_group(
 	stayora_pattern_paragraph( __( 'Immerse yourself in experiences that rejuvenate your mind, invigorate your body, and feed your spirit.', 'stayora-theme' ) ) .
 	stayora_pattern_button( __( 'Explore More', 'stayora-theme' ), home_url( '/services/' ), 'stayora-outline' )
 );
-$feature = '<!-- wp:shortcode -->[stayora_services limit="1" home="1"]<!-- /wp:shortcode -->';
+$feature = stayora_pattern_home_service_placeholder();
 echo stayora_pattern_group( __( 'Services and amenities', 'stayora-theme' ), 'stayora-home-services stayora-section-wrap', $intro . $feature, 'section' );

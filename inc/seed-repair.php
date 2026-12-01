@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STAYORA_REPAIR_VERSION = '3';
+const STAYORA_REPAIR_VERSION = '4';
 
 /** The local Contact page layout, with the theme's icons and the given Contact Form 7 shortcode. */
 function stayora_seed_contact_content( $form_shortcode ) {
@@ -188,6 +188,18 @@ function stayora_repair_contact() {
 	return true;
 }
 
+/** Replace the Home shortcodes with the editable blocks the original Home page uses. */
+function stayora_repair_home_blocks() {
+	$home = get_page_by_path( 'home', OBJECT, 'page' );
+	if ( ! $home ) { return true; }
+	$content = preg_replace_callback( '/<!-- wp:shortcode -->\s*\[stayora_services[^\]]*\]\s*<!-- \/wp:shortcode -->/', static fn() => stayora_pattern_home_service_placeholder(), $home->post_content );
+	$content = preg_replace_callback( '/<!-- wp:shortcode -->\s*\[stayora_events[^\]]*\]\s*<!-- \/wp:shortcode -->/', static fn() => stayora_pattern_home_event_placeholders(), $content );
+	if ( $content && $content !== $home->post_content ) {
+		wp_update_post( wp_slash( array( 'ID' => $home->ID, 'post_content' => $content ) ) );
+	}
+	return true;
+}
+
 add_action( 'init', static function () {
 	if ( STAYORA_REPAIR_VERSION === get_option( 'stayora_repair_version' ) ) { return; }
 	if ( STAYORA_SEED_VERSION !== get_option( 'stayora_seed_version' ) || ! current_user_can( 'manage_options' ) ) { return; }
@@ -198,6 +210,7 @@ add_action( 'init', static function () {
 		'services' => 'stayora_repair_services',
 		'rooms' => 'stayora_repair_room_icons',
 		'home' => 'stayora_repair_home',
+		'home_blocks' => 'stayora_repair_home_blocks',
 		'about' => 'stayora_repair_about_story',
 		'contact' => 'stayora_repair_contact',
 	);

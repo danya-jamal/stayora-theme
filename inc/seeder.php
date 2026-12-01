@@ -25,10 +25,10 @@ function stayora_seed_page( $slug, $title, $patterns, $template = '' ) {
 	if ( $page ) {
 		$page_id = $page->ID;
 	} else {
-		$page_id = wp_insert_post( array(
+		$page_id = wp_insert_post( wp_slash( array(
 			'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug,
 			'post_title' => $title, 'post_content' => stayora_seed_pattern_content( $patterns ),
-		), true );
+		) ), true );
 	}
 	if ( ! is_wp_error( $page_id ) && $template ) {
 		update_post_meta( $page_id, '_wp_page_template', $template );

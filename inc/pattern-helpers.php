@@ -116,6 +116,49 @@ function stayora_pattern_about_grid( $name, $uid, $columns, $class_name = '' ) {
 	return stayora_pattern_group( $name, $class_name, $content );
 }
 
+/**
+ * Editable placeholder for the Home services carousel, as on the original Home page.
+ * The theme hides it and renders the live Services carousel in its place (inc/services.php).
+ */
+function stayora_pattern_home_service_placeholder() {
+	return stayora_pattern_group(
+		__( 'Featured service', 'stayora-theme' ),
+		'stayora-home-service-feature',
+		stayora_pattern_image( 'assets/images/figma/imgBedNearSwimmingPoolBeach1.png', __( 'Spa terrace overlooking the turquoise sea', 'stayora-theme' ) ) .
+		stayora_pattern_group(
+			__( 'Spa description', 'stayora-theme' ),
+			'stayora-home-service-copy',
+			stayora_pattern_image( 'assets/images/figma/imgVector1.svg', '', 'stayora-home-service-icon' ) .
+			stayora_pattern_heading( __( 'Oceanfront Spa & Wellness', 'stayora-theme' ), 3 ) .
+			stayora_pattern_paragraph( __( 'Rejuvenate with holistic sea-salt scrubs, hydrotherapy, and open-air pavilion massages listening to the gentle ocean tide.', 'stayora-theme' ) )
+		)
+	);
+}
+
+/**
+ * Editable event rows for the Home events preview, as on the original Home page.
+ * The theme replaces them with the live Events on output (inc/events.php).
+ */
+function stayora_pattern_home_event_placeholders() {
+	$row = static function ( $name, $class_name, $photo, $photo_alt, $details_name, $detail, $text, $button ) {
+		return stayora_pattern_group(
+			$name,
+			$class_name,
+			stayora_pattern_image( 'assets/images/figma/' . $photo, $photo_alt, 'stayora-home-event-photo' ) .
+			stayora_pattern_group(
+				$details_name,
+				'stayora-home-event-copy',
+				stayora_pattern_heading( $name, 3 ) .
+				stayora_pattern_image( 'assets/images/figma/' . $detail, '', 'stayora-home-event-detail' ) .
+				stayora_pattern_paragraph( $text ) .
+				$button
+			)
+		);
+	};
+	return $row( __( 'Seaside Wedding', 'stayora-theme' ), 'stayora-home-event-row', 'imgLuxuriousVillaWithModernArchitecturalDesign31.png', __( 'Seaside wedding setting', 'stayora-theme' ), __( 'Wedding details', 'stayora-theme' ), 'imgImage19.png', __( 'Exchange vows where golden sands meet crystal waters under a blanket of sunset hues.', 'stayora-theme' ), stayora_pattern_button( __( 'Explore events', 'stayora-theme' ), home_url( '/events/' ), 'stayora-outline' ) ) .
+		$row( __( 'Curated Dining Affairs', 'stayora-theme' ), 'stayora-home-event-row stayora-home-event-row-reverse', 'imgLuxuriousVillaWithModernArchitecturalDesign32.png', __( 'Relaxed coastal gathering', 'stayora-theme' ), __( 'Dining details', 'stayora-theme' ), 'imgImage20.png', __( 'Unwind by the water with artisanal drinks and curated poolside service designed for ultimate relaxation.', 'stayora-theme' ), '' );
+}
+
 /** One canonical editable room card used by every Rooms query. */
 function stayora_pattern_room_card() {
 	$markup = <<<'BLOCKS'

@@ -12,5 +12,5 @@ $intro = stayora_pattern_group(
 	stayora_pattern_paragraph( __( 'From barefoot beachfront vows to intimate moonlit banquets, let the sea serve as the backdrop for your life’s greatest milestones.', 'stayora-theme' ) ) .
 	stayora_pattern_button( __( 'Explore More', 'stayora-theme' ), home_url( '/events/' ), 'stayora-outline' )
 );
-$events = '<!-- wp:shortcode -->[stayora_events home="1"]<!-- /wp:shortcode -->';
+$events = stayora_pattern_home_event_placeholders();
 echo stayora_pattern_group( __( 'Special events', 'stayora-theme' ), 'stayora-home-events', $intro . stayora_pattern_group( __( 'Event previews', 'stayora-theme' ), 'stayora-home-event-list', $events ), 'section' );
