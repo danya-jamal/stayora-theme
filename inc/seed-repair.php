@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STAYORA_REPAIR_VERSION = '2';
+const STAYORA_REPAIR_VERSION = '3';
 
 /** The local Contact page layout, with the theme's icons and the given Contact Form 7 shortcode. */
 function stayora_seed_contact_content( $form_shortcode ) {
@@ -156,21 +156,36 @@ function stayora_repair_home() {
 	}
 }
 
+/** Replace a stored pattern reference with the pattern's own block markup. */
+function stayora_repair_expand_pattern( $content, $slug ) {
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+	if ( ! $pattern || empty( $pattern['content'] ) ) { return $content; }
+	return preg_replace_callback( '/<!-- wp:pattern \{"slug":"' . preg_quote( $slug, '/' ) . '"\} \/-->/', static fn() => $pattern['content'], $content );
+}
+
 function stayora_repair_about_story() {
 	$about = get_page_by_path( 'about', OBJECT, 'page' );
-	if ( ! $about || false !== strpos( $about->post_content, 'stayora-about-column' ) ) { return true; }
-	if ( ! is_readable( get_theme_file_path( 'assets/images/figma/Rectangle-91.png' ) ) ) { return false; }
-	$columns = stayora_seed_about_story_columns();
-	if ( ! $columns ) { return false; }
-	$content = preg_replace_callback( '/(<div class="wp-block-group stayora-about-gallery">)\s*(<\/div>)/', static fn( $m ) => $m[1] . $columns . $m[2], $about->post_content, 1, $count );
-	if ( $count ) { wp_update_post( wp_slash( array( 'ID' => $about->ID, 'post_content' => $content ) ) ); }
+	if ( ! $about ) { return true; }
+	$content = stayora_repair_expand_pattern( $about->post_content, 'stayora-theme/about-story' );
+	$empty_gallery = '/(<div class="wp-block-group stayora-about-gallery">)\s*(<\/div>)/';
+	if ( preg_match( $empty_gallery, $content ) ) {
+		if ( ! is_readable( get_theme_file_path( 'assets/images/figma/Rectangle-91.png' ) ) ) { return false; }
+		$columns = stayora_seed_about_story_columns();
+		if ( ! $columns ) { return false; }
+		$content = preg_replace_callback( $empty_gallery, static fn( $m ) => $m[1] . $columns . $m[2], $content, 1 );
+	}
+	if ( $content !== $about->post_content ) {
+		wp_update_post( wp_slash( array( 'ID' => $about->ID, 'post_content' => $content ) ) );
+	}
 	return true;
 }
 
 function stayora_repair_contact() {
 	$contact = get_page_by_path( 'contact', OBJECT, 'page' );
-	if ( ! $contact || false === strpos( $contact->post_content, 'Plan Your Stay by the Sea' ) ) { return; }
+	// Done once the page holds the local layout (its form column); otherwise replace the starter content.
+	if ( ! $contact || false !== strpos( $contact->post_content, 'stayora-contact-form' ) ) { return true; }
 	wp_update_post( wp_slash( array( 'ID' => $contact->ID, 'post_content' => stayora_seed_contact_content( stayora_seed_contact_form_shortcode() ) ) ) );
+	return true;
 }
 
 add_action( 'init', static function () {
@@ -186,12 +201,12 @@ add_action( 'init', static function () {
 		'about' => 'stayora_repair_about_story',
 		'contact' => 'stayora_repair_contact',
 	);
-	$done = (array) get_option( 'stayora_repair_steps', array() );
+	$done = (array) get_option( 'stayora_repair_steps_v' . STAYORA_REPAIR_VERSION, array() );
 	foreach ( $steps as $key => $callback ) {
 		if ( in_array( $key, $done, true ) ) { continue; }
 		if ( false === call_user_func( $callback ) ) { continue; }
 		$done[] = $key;
-		update_option( 'stayora_repair_steps', $done, false );
+		update_option( 'stayora_repair_steps_v' . STAYORA_REPAIR_VERSION, $done, false );
 		break;
 	}
 	if ( ! array_diff( array_keys( $steps ), $done ) ) { update_option( 'stayora_repair_version', STAYORA_REPAIR_VERSION, false ); }
