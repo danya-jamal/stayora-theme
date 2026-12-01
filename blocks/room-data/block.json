@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "stayora/room-data",
+  "version": "1.0.0",
+  "title": "Room data",
+  "category": "theme",
+  "icon": "building",
+  "description": "Displays the current Room\u2019s ACF gallery, amenities or FAQs.",
+  "textdomain": "stayora-theme",
+  "attributes": {
+    "view": {
+      "type": "string",
+      "default": "gallery",
+      "enum": [
+        "gallery",
+        "hero-gallery",
+        "hero-excerpt",
+        "amenities",
+        "faqs",
+        "location"
+      ]
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

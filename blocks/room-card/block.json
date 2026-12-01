@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "stayora/room-card",
+  "version": "1.0.0",
+  "title": "Room Card",
+  "category": "theme",
+  "description": "Shared room preview card used on Home and Rooms.",
+  "textdomain": "stayora-theme",
+  "usesContext": ["postId", "postType"],
+  "supports": {
+    "html": false,
+    "inserter": false
+  },
+  "render": "file:./render.php"
+}

@@ -1,27 +1,395 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/theme.json",
-	"version": 2,
-	"settings": {
-		"appearanceTools": true,
-		"layout": {
-			"contentSize": "720px",
-			"wideSize": "1200px"
-		},
-		"spacing": {
-			"spacingSizes": [
-				{ "slug": "30", "size": "1rem", "name": "Small" },
-				{ "slug": "40", "size": "1.5rem", "name": "Medium" },
-				{ "slug": "50", "size": "clamp(2rem, 5vw, 4rem)", "name": "Large" }
-			],
-			"units": [ "px", "rem", "em", "%", "vw", "vh" ]
-		},
-		"typography": {
-			"fluid": true
-		}
-	},
-	"styles": {
-		"spacing": {
-			"blockGap": "1.5rem"
-		}
-	}
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1200px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "primary",
+          "name": "Deep navy",
+          "color": "#002A4E"
+        },
+        {
+          "slug": "secondary",
+          "name": "Sea blue",
+          "color": "#3F6D7B"
+        },
+        {
+          "slug": "tertiary",
+          "name": "Sea mist",
+          "color": "#EDF2F2"
+        },
+        {
+          "slug": "gray-200",
+          "name": "Cloud",
+          "color": "#F3F3F3"
+        },
+        {
+          "slug": "gallery-control",
+          "name": "Gallery control",
+          "color": "#2F5D62"
+        },
+        {
+          "slug": "gallery-control-background",
+          "name": "Gallery control background",
+          "color": "#F1F1F1"
+        },
+        {
+          "slug": "gallery-control-hover",
+          "name": "Gallery control hover",
+          "color": "#E4E7E7"
+        },
+        {
+          "slug": "gray-400",
+          "name": "Soft gray",
+          "color": "#D7CFCF"
+        },
+        {
+          "slug": "accent",
+          "name": "Warm sand",
+          "color": "#D1B88E"
+        },
+        {
+          "slug": "neutral-800",
+          "name": "Muted ink",
+          "color": "#5C5C6F"
+        },
+        {
+          "slug": "neutral-1000",
+          "name": "Deep ink",
+          "color": "#111125"
+        },
+        {
+          "slug": "white",
+          "name": "White",
+          "color": "#FFFFFF"
+        },
+        {
+          "slug": "accent-ink",
+          "name": "Sand text",
+          "color": "#80643B"
+        },
+        {
+          "slug": "neutral-900",
+          "name": "Charcoal",
+          "color": "#303044"
+        },
+        {
+          "slug": "black",
+          "name": "Black",
+          "color": "#000000"
+        }
+      ],
+      "gradients": [
+        {
+          "slug": "hero-shade",
+          "name": "Hero shade",
+          "gradient": "linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 100%)"
+        },
+        {
+          "slug": "room-card-shade",
+          "name": "Room card shade",
+          "gradient": "linear-gradient(180.266174698deg, rgba(217, 217, 217, 0) 0%, #9F9F9F 49.515%, #737373 100%)"
+        },
+        {
+          "slug": "hero-deep-shade",
+          "name": "Deep hero shade",
+          "gradient": "linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%)"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "slug": "body",
+          "name": "Bricolage Grotesque",
+          "fontFamily": "'Bricolage Grotesque', Arial, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Bricolage Grotesque",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [
+                "file:./assets/fonts/bricolage-regular.ttf"
+              ]
+            },
+            {
+              "fontFamily": "Bricolage Grotesque",
+              "fontStyle": "normal",
+              "fontWeight": "600",
+              "src": [
+                "file:./assets/fonts/bricolage-semibold.ttf"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "display",
+          "name": "Playfair Display",
+          "fontFamily": "'Playfair Display', Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Playfair Display",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [
+                "file:./assets/fonts/playfair-regular.ttf"
+              ]
+            },
+            {
+              "fontFamily": "Playfair Display",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "src": [
+                "file:./assets/fonts/playfair-medium.ttf"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "signature",
+          "name": "Playfair Display SC",
+          "fontFamily": "'Playfair Display SC', Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Playfair Display SC",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [
+                "file:./assets/fonts/playfair-sc-regular.ttf"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Small",
+          "size": "14px"
+        },
+        {
+          "slug": "body",
+          "name": "Body",
+          "size": "16px"
+        },
+        {
+          "slug": "lead",
+          "name": "Lead",
+          "size": "18px"
+        },
+        {
+          "slug": "heading-4",
+          "name": "Heading 4",
+          "size": "20px"
+        },
+        {
+          "slug": "heading-3",
+          "name": "Heading 3",
+          "size": "32px"
+        },
+        {
+          "slug": "heading-2",
+          "name": "Heading 2",
+          "size": "clamp(40px, 4vw, 48px)"
+        },
+        {
+          "slug": "heading-1",
+          "name": "Heading 1",
+          "size": "clamp(48px, 5vw, 56px)"
+        },
+        {
+          "slug": "hero",
+          "name": "Hero",
+          "size": "clamp(48px, 5vw, 72px)"
+        }
+      ]
+    },
+    "spacing": {
+      "spacingSizes": [
+        {
+          "slug": "8",
+          "name": "8",
+          "size": "8px"
+        },
+        {
+          "slug": "16",
+          "name": "16",
+          "size": "16px"
+        },
+        {
+          "slug": "24",
+          "name": "24",
+          "size": "24px"
+        },
+        {
+          "slug": "32",
+          "name": "32",
+          "size": "32px"
+        },
+        {
+          "slug": "48",
+          "name": "48",
+          "size": "48px"
+        },
+        {
+          "slug": "64",
+          "name": "64",
+          "size": "64px"
+        },
+        {
+          "slug": "96",
+          "name": "96",
+          "size": "96px"
+        }
+      ],
+      "units": [
+        "px",
+        "rem",
+        "em",
+        "%",
+        "vw",
+        "vh"
+      ]
+    },
+    "custom": {
+      "stayora": {
+        "pageGutter": "clamp(20px, 8.33vw, 120px)",
+        "services": {
+          "heroHeight": "742px",
+          "heroCopyTop": "296px",
+          "photoHeight": "579px",
+          "photoWidth": "590px",
+          "copyWidth": "516px",
+          "titleWidth": "346px",
+          "bodyWidth": "429px",
+          "narrowBodyWidth": "405px",
+          "conciergeBodyWidth": "407px",
+          "listTop": "95px"
+        },
+        "rooms": {
+          "heroHeight": "742px",
+          "heroCopyTop": "296px",
+          "introTop": "141px",
+          "introWidth": "476px",
+          "cardWidth": "378px",
+          "cardHeight": "469px",
+          "galleryHeight": "471px",
+          "galleryWidth": "374px",
+          "policyWidth": "380px"
+        },
+        "search": {
+          "fieldRadius": "0px",
+          "panelRadius": "0px"
+        },
+        "pagination": {
+          "width": "39px",
+          "height": "34px",
+          "gap": "10px"
+        }
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|white",
+      "text": "var:preset|color|primary"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body",
+      "fontSize": "var:preset|font-size|body",
+      "lineHeight": "1.5"
+    },
+    "spacing": {
+      "blockGap": "var:preset|spacing|24"
+    },
+    "elements": {
+      "heading": {
+        "color": {
+          "text": "var:preset|color|primary"
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|display",
+          "fontWeight": "400",
+          "lineHeight": "1.08"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var:preset|color|secondary"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var:preset|color|primary",
+          "text": "var:preset|color|white"
+        },
+        "border": {
+          "radius": "0"
+        },
+        "spacing": {
+          "padding": {
+            "top": "var:preset|spacing|8",
+            "right": "var:preset|spacing|24",
+            "bottom": "var:preset|spacing|8",
+            "left": "var:preset|spacing|24"
+          }
+        },
+        "typography": {
+          "fontFamily": "var:preset|font-family|body",
+          "fontSize": "var:preset|font-size|body",
+          "fontWeight": "400"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Site header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Site footer",
+      "area": "footer"
+    },
+    {
+      "name": "mobile-menu",
+      "title": "Primary navigation",
+      "area": "header"
+    },
+    {
+      "name": "mini-cart",
+      "title": "Mini cart drawer",
+      "area": "uncategorized"
+    },
+    {
+      "name": "blog-content",
+      "title": "Blog listing content",
+      "area": "uncategorized"
+    }
+  ],
+  "customTemplates": [
+    {
+      "name": "page-stayora-landing",
+      "title": "Stayora landing page",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "page-blog",
+      "title": "Stayora blog",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
 }

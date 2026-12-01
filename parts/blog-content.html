@@ -1,0 +1,78 @@
+<!-- wp:group {"tagName":"section","metadata":{"name":"Coastal Tales hero"},"className":"stayora-blog-hero stayora-single-hero stayora-blog-page-hero","layout":{"type":"default"}} -->
+<section class="wp-block-group stayora-blog-hero stayora-single-hero stayora-blog-page-hero"><!-- wp:html --><div class="stayora-single-waves" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><!-- /wp:html --><!-- wp:group {"metadata":{"name":"Blog introduction"},"className":"stayora-blog-hero-copy","layout":{"type":"default"}} -->
+<div class="wp-block-group stayora-blog-hero-copy"><!-- wp:paragraph {"className":"stayora-eyebrow"} --><p class="stayora-eyebrow">Stayora Stories</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Coastal Tales</h1><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Travel inspiration, local discoveries, wellness rituals, and experiences worth slowing down for.</p><!-- /wp:paragraph --></div><!-- /wp:group --></section><!-- /wp:group -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Featured coastal story"},"className":"stayora-blog-feature","layout":{"type":"default"}} -->
+<section class="wp-block-group stayora-blog-feature"><!-- wp:query {"queryId":61,"metadata":{"name":"Featured story"},"query":{"perPage":100,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","sticky":"","inherit":false},"className":"stayora-blog-feature-query"} -->
+<div class="wp-block-query stayora-blog-feature-query"><!-- wp:post-template -->
+<!-- wp:kadence/rowlayout {"kbVersion":2,"uniqueID":"stayora-blog-feature-row","metadata":{"name":"Featured story layout"},"columns":2,"columnGutter":"custom","customGutter":[28,24,24],"collapseGutter":"custom","customRowGutter":[32,32,32],"tabletLayout":"row","mobileLayout":"row","padding":[0,0,0,0],"tabletPadding":[0,0,0,0],"mobilePadding":[0,0,0,0],"maxWidth":1200,"firstColumnWidth":51.1,"secondColumnWidth":48.9,"verticalAlignment":"middle","className":"stayora-section-wrap stayora-blog-feature-row","colLayout":"equal"} -->
+<!-- wp:kadence/column {"id":1,"uniqueID":"blog-feature-media","metadata":{"name":"Featured image"},"padding":[0,0,0,0]} -->
+<div class="wp-block-kadence-column kadence-columnblog-feature-media"><div class="kt-inside-inner-col">
+<!-- wp:group {"metadata":{"name":"Featured story image"},"className":"stayora-blog-feature-media","layout":{"type":"default"}} -->
+<div class="wp-block-group stayora-blog-feature-media"><!-- wp:post-featured-image {"isLink":true,"sizeSlug":"full","className":"stayora-blog-spotlight-image"} /-->
+<!-- wp:post-terms {"term":"category"} /-->
+</div>
+<!-- /wp:group -->
+</div></div>
+<!-- /wp:kadence/column -->
+<!-- wp:kadence/column {"id":2,"uniqueID":"blog-feature-copy","metadata":{"name":"Featured story details"},"padding":[0,0,0,0],"className":"stayora-blog-feature-copy"} -->
+<div class="wp-block-kadence-column kadence-columnblog-feature-copy stayora-blog-feature-copy"><div class="kt-inside-inner-col">
+<!-- wp:post-date {"format":"F j, Y"} /-->
+<!-- wp:post-title {"isLink":true,"level":2} /-->
+<!-- wp:post-excerpt {"moreText":"Learn More","showMoreOnNewLine":true,"excerptLength":26} /-->
+</div></div>
+<!-- /wp:kadence/column -->
+
+<!-- /wp:kadence/rowlayout -->
+
+<!-- /wp:post-template -->
+</div>
+<!-- /wp:query -->
+</section>
+<!-- /wp:group -->
+<!-- wp:kadence/rowlayout {"kbVersion":2,"uniqueID":"stayora-blog-listing","metadata":{"name":"Blog listing and filters"},"columns":2,"columnGutter":"custom","customGutter":[28,24,24],"collapseGutter":"custom","customRowGutter":[32,32,32],"tabletLayout":"row","mobileLayout":"row","padding":[0,0,0,0],"tabletPadding":[0,0,0,0],"mobilePadding":[0,0,0,0],"maxWidth":1200,"firstColumnWidth":32.4,"secondColumnWidth":67.6,"className":"stayora-blog-listing stayora-section-wrap","colLayout":"equal"} -->
+<!-- wp:kadence/column {"id":1,"uniqueID":"blog-list-sidebar","metadata":{"name":"Blog filters"},"padding":[0,0,0,0],"className":"stayora-blog-sidebar-column"} -->
+<div class="wp-block-kadence-column kadence-columnblog-list-sidebar stayora-blog-sidebar-column"><div class="kt-inside-inner-col">
+<!-- wp:group {"tagName":"aside","metadata":{"name":"Search and browse stories"},"className":"stayora-single-sidebar","layout":{"type":"default"}} -->
+<aside class="wp-block-group stayora-single-sidebar">
+<!-- wp:search {"label":"Search stories","showLabel":false,"placeholder":"Search","buttonUseIcon":true,"className":"stayora-blog-search"} /-->
+<!-- wp:details {"showContent":true,"className":"stayora-single-filter"} --><details class="wp-block-details stayora-single-filter" open><summary>Blog Category</summary><!-- wp:categories {"displayAsDropdown":false,"showPostCounts":false} /--></details><!-- /wp:details -->
+<!-- wp:details {"showContent":true,"className":"stayora-single-filter"} --><details class="wp-block-details stayora-single-filter" open><summary>Blog Date</summary><!-- wp:shortcode -->[stayora_post_archives]<!-- /wp:shortcode --></details><!-- /wp:details -->
+</aside><!-- /wp:group --></div></div>
+<!-- /wp:kadence/column -->
+<!-- wp:kadence/column {"id":2,"uniqueID":"blog-list-stories","metadata":{"name":"Story listing"},"padding":[0,0,0,0]} -->
+<div class="wp-block-kadence-column kadence-columnblog-list-stories"><div class="kt-inside-inner-col">
+<!-- wp:paragraph {"className":"stayora-search-count","metadata":{"name":"Search result count","bindings":{"content":{"source":"stayora/search-result","args":{"field":"count"}}}}} --><p class="stayora-search-count"></p><!-- /wp:paragraph -->
+<!-- wp:query {"queryId":62,"metadata":{"name":"Blog posts Query Loop"},"query":{"perPage":6,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","sticky":"","inherit":false},"className":"stayora-blog-query"} -->
+<div class="wp-block-query stayora-blog-query"><!-- wp:post-template {"layout":{"type":"grid","columnCount":2}} -->
+<!-- wp:group {"metadata":{"name":"Story card"},"className":"stayora-home-story-card","layout":{"type":"default"}} -->
+<div class="wp-block-group stayora-home-story-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"379/245","sizeSlug":"large"} /-->
+<!-- wp:post-terms {"term":"category"} /-->
+<!-- wp:post-date {"format":"F j, Y"} /-->
+<!-- wp:post-title {"isLink":true,"level":2} /-->
+<!-- wp:post-excerpt {"moreText":"Learn More","showMoreOnNewLine":true,"excerptLength":26} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"showLabel":false,"paginationArrow":"chevron","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Previous"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Next"} /-->
+
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>No results found. Try another search or return to the blog.</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"is-style-stayora-outline"} --><div class="wp-block-button is-style-stayora-outline"><a class="wp-block-button__link wp-element-button" href="/blog/">Back to blog</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+
+
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</div></div>
+<!-- /wp:kadence/column -->
+
+<!-- /wp:kadence/rowlayout -->

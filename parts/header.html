@@ -1,6 +1,20 @@
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|30","right":"var:preset|spacing|40","bottom":"var:preset|spacing|30","left":"var:preset|spacing|40"}}}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--40)">
-	<!-- wp:site-title /-->
-	<!-- wp:navigation {"overlayMenu":"mobile"} /-->
+<!-- wp:group {"metadata":{"name":"Site header"},"className":"stayora-header","layout":{"type":"default"}} -->
+<div class="wp-block-group stayora-header">
+<!-- wp:group {"metadata":{"name":"Header content"},"className":"stayora-header-inner","layout":{"type":"default"}} -->
+<div class="wp-block-group stayora-header-inner">
+<!-- wp:template-part {"slug":"mobile-menu","tagName":"div","className":"stayora-nav-part"} /-->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"stayora-header-logo"} -->
+<figure class="wp-block-image size-full stayora-header-logo"><a href="/"><img src="/wp-content/themes/stayora-theme/assets/images/figma/imgGeminiGeneratedImageJmv05Ljmv05Ljmv0EzremoveRemovebgPreview1.png" alt="Stayora home"/></a></figure>
+<!-- /wp:image -->
+<!-- wp:group {"metadata":{"name":"Search and booking"},"className":"stayora-header-actions","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group stayora-header-actions">
+<!-- wp:html -->
+<details class="stayora-header-search-toggle"><summary aria-label="Open search"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="screen-reader-text">Search</span></summary><form class="stayora-header-search" role="search" method="get" action="/"><label for="stayora-header-search-input">Explore Stayora</label><div class="stayora-header-search-field"><input id="stayora-header-search-input" type="search" name="s" placeholder="What are you looking for?" aria-describedby="stayora-search-hint" required><button type="submit" aria-label="Search the site"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><p id="stayora-search-hint">Rooms, services, events &amp; stories</p></form></details>
+<!-- /wp:html -->
+<!-- wp:buttons {"className":"stayora-header-booking"} --><div class="wp-block-buttons stayora-header-booking"><!-- wp:button {"className":"is-style-stayora-light"} --><div class="wp-block-button is-style-stayora-light"><a class="wp-block-button__link wp-element-button" href="/contact/">Book Now</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

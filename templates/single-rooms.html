@@ -1,0 +1,17 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"stayora-single-room","metadata":{"name":"Single room from ACF"},"layout":{"type":"default"}} --><main class="wp-block-group stayora-single-room">
+<!-- wp:group {"tagName":"section","className":"stayora-rooms-hero","metadata":{"name":"Room hero"},"layout":{"type":"default"}} --><section class="wp-block-group stayora-rooms-hero">
+<!-- wp:stayora/room-data {"view":"hero-gallery"} /-->
+<!-- wp:group {"className":"stayora-rooms-hero-copy","metadata":{"name":"Room introduction"},"layout":{"type":"default"}} --><div class="wp-block-group stayora-rooms-hero-copy">
+<!-- wp:post-title {"metadata":{"name":"Room title"},"level":1} /-->
+<!-- wp:stayora/room-data {"view":"hero-excerpt"} /--></div><!-- /wp:group --></section><!-- /wp:group -->
+<!-- wp:pattern {"slug":"stayora-theme/room-content"} /-->
+<!-- wp:kadence/advancedgallery {"kbVersion":2,"uniqueID":"stayora-room-gallery","type":"carousel","columns":[4,3,3,2,1,1],"gutter":[32,32,32],"imageRatio":"port34","slidesScroll":"1","transSpeed":400,"autoPlay":false,"arrowStyle":"none","dotStyle":"dark","linkTo":"none","metadata":{"name":"Room photo gallery"},"className":"stayora-room-kadence-gallery"} /-->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Room location"},"className":"stayora-room-location","layout":{"type":"default"}} --><section class="wp-block-group stayora-room-location">
+<!-- wp:heading {"className":"stayora-room-location-label"} --><h2 class="wp-block-heading stayora-room-location-label">Location</h2><!-- /wp:heading -->
+<!-- wp:stayora/room-data {"view":"location"} /--></section><!-- /wp:group -->
+<!-- wp:group {"metadata":{"name":"Previous and next rooms"},"className":"stayora-single-navigation stayora-room-navigation","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} --><div class="wp-block-group stayora-single-navigation stayora-room-navigation">
+<!-- wp:post-navigation-link {"type":"previous","label":"Previous","showTitle":false,"className":"is-style-stayora-post-previous"} /-->
+<!-- wp:post-navigation-link {"type":"next","label":"Next","showTitle":false,"className":"is-style-stayora-post-next"} /-->
+</div><!-- /wp:group --></main><!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

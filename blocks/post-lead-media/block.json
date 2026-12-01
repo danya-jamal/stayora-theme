@@ -1,0 +1,12 @@
+{
+  "apiVersion": 3,
+  "name": "stayora/post-lead-media",
+  "title": "Post lead image",
+  "category": "theme",
+  "icon": "format-image",
+  "description": "Displays the story gallery above its heading. Edit the gallery in the post content.",
+  "usesContext": ["postId", "postType"],
+  "supports": {"html": false, "multiple": false},
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,21 @@
+{
+ "$schema":"https://schemas.wp.org/trunk/block.json",
+ "apiVersion":3,
+ "name":"stayora/location-map",
+ "title":"Stayora Location Map",
+ "description":"Interactive Leaflet map with a custom pin and Google Maps popup.",
+ "category":"widgets",
+ "icon":"location-alt",
+ "textdomain":"stayora-theme",
+ "attributes":{
+  "locationName":{"type":"string","default":"Stayora"},
+  "latitude":{"type":"number","default":32.8955},
+  "longitude":{"type":"number","default":13.1995},
+  "mapHeight":{"type":"number","default":441},
+  "buttonText":{"type":"string","default":"Open in Google Maps"}
+ },
+ "supports":{"html":false,"align":["wide","full"]},
+ "editorScript":"file:./index.js",
+ "viewScript":"stayora-contact-map",
+ "style":"stayora-leaflet"
+}

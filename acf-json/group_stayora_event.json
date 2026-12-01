@@ -1,0 +1,149 @@
+{
+    "key": "group_stayora_event",
+    "title": "Event details",
+    "fields": [
+        {
+            "key": "field_stayora_event_text_measure",
+            "label": "Description width",
+            "name": "event_text_measure",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Sets the maximum line length of the description, not its font size. Compact wraps into shorter lines; Wide allows longer lines. All options shrink to fit small screens.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "compact": "Compact",
+                "regular": "Regular",
+                "wide": "Wide"
+            },
+            "default_value": "regular",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "return_format": "value",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_stayora_event_gallery",
+            "label": "Small image gallery",
+            "name": "event_gallery",
+            "aria-label": "",
+            "type": "gallery",
+            "instructions": "Add and reorder multiple images. Visitors see clickable navigation dots when there is more than one image; a single image has no dots.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "min": 1,
+            "preview_size": "thumbnail",
+            "insert": "append",
+            "library": "all",
+            "max": 0,
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
+        },
+        {
+            "key": "field_stayora_event_detail_framing",
+            "label": "Small image framing",
+            "name": "event_detail_framing",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Fill frame uses a centered crop. Portrait detail shows a lower part of a tall photo inside the same small frame, matching the Figma crop. The original image is unchanged.",
+            "required": false,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "cover": "Fill frame",
+                "portrait": "Portrait detail"
+            },
+            "default_value": "cover",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "return_format": "value",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_stayora_event_schedule",
+            "label": "Schedule",
+            "name": "event_schedule",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Displayed beneath the description. Leave empty to show the contact button instead.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_stayora_event_cta_link",
+            "label": "Contact link",
+            "name": "event_cta_link",
+            "aria-label": "",
+            "type": "link",
+            "instructions": "Used when Schedule is empty. Defaults to the site contact address.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "event"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "",
+    "show_in_rest": false,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1795002739
+}

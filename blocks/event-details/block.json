@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "stayora/event-details",
+  "version": "1.0.0",
+  "title": "Event details",
+  "category": "theme",
+  "icon": "calendar-alt",
+  "description": "Displays the current event’s small gallery, content, schedule or contact link.",
+  "textdomain": "stayora-theme",
+  "usesContext": ["postId", "postType"],
+  "supports": {"html": false, "multiple": false, "inserter": false},
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
