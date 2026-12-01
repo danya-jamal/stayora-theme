@@ -3,6 +3,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Resolve theme-file placeholders used by block templates and template parts.
+ *
+ * Block template HTML is not evaluated as PHP, so static block markup uses a
+ * placeholder and this filter supplies the current theme URI at render time.
+ * This keeps assets working when WordPress is installed below the domain root.
+ */
+function stayora_resolve_theme_file_uris( $html ) {
+	if ( false === strpos( $html, '{{STAYORA_THEME_FILE_URI}}' ) ) {
+		return $html;
+	}
+
+	return str_replace(
+		'{{STAYORA_THEME_FILE_URI}}',
+		esc_url( untrailingslashit( get_theme_file_uri() ) ),
+		$html
+	);
+}
+
+add_filter( 'render_block', 'stayora_resolve_theme_file_uris', 5 );
+
 add_action( 'wp_enqueue_scripts', function () {
 	$relative = 'assets/css/theme.css';
 	$path     = get_theme_file_path( $relative );
