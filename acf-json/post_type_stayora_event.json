@@ -81,7 +81,7 @@
     "has_archive_slug": "events",
     "rewrite": {
         "permalink_rewrite": "post_type_key",
-        "with_front": true,
+        "with_front": false,
         "feeds": true,
         "pages": true
     },
@@ -91,5 +91,5 @@
     "delete_with_user": null,
     "register_meta_box_cb": "",
     "enter_title_here": "",
-    "modified": 1794995817
+    "modified": 1796118585
 }
