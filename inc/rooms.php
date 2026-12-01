@@ -207,6 +207,43 @@ add_action( 'wp_loaded', function () {
 	update_option( 'stayora_single_room_hero_triptych', '1', false );
 }, 42 );
 
+/** Restore the ACF-backed photo gallery in older saved single-room templates. */
+add_action( 'wp_loaded', function () {
+	if ( '1' === get_option( 'stayora_single_room_photo_gallery' ) ) { return; }
+	$template = get_block_template( get_stylesheet() . '//single-rooms', 'wp_template' );
+	if ( ! $template || empty( $template->wp_id ) ) {
+		update_option( 'stayora_single_room_photo_gallery', '1', false );
+		return;
+	}
+	if ( ! str_contains( $template->content, '"uniqueID":"stayora-room-gallery"' ) ) {
+		$gallery = '<!-- wp:kadence/advancedgallery {"kbVersion":2,"uniqueID":"stayora-room-gallery","type":"carousel","columns":[4,3,3,2,1,1],"gutter":[32,32,32],"imageRatio":"port34","slidesScroll":"1","transSpeed":400,"autoPlay":false,"arrowStyle":"none","dotStyle":"dark","linkTo":"none","metadata":{"name":"Room photo gallery"},"className":"stayora-room-kadence-gallery"} /-->';
+		$content = preg_replace( '/(?=<!-- wp:group (?=[^>]*stayora-room-location)[^>]*-->)/', $gallery . "\n", $template->content, 1, $replacements );
+		if ( null === $content || ! $replacements ) { return; }
+		$result = wp_update_post( array( 'ID' => $template->wp_id, 'post_content' => $content ), true );
+		if ( is_wp_error( $result ) ) { return; }
+	}
+	update_option( 'stayora_single_room_photo_gallery', '1', false );
+}, 43 );
+
+
+/** Format a local attachment for Kadence without substituting fallback media. */
+function stayora_room_attachment_image( $id ) {
+	$id = absint( $id );
+	if ( ! $id || ! wp_attachment_is_image( $id ) || 'trash' === get_post_status( $id ) ) { return null; }
+	$full = wp_get_attachment_image_src( $id, 'full' );
+	if ( ! $full ) { return null; }
+	$original_url = wp_get_original_image_url( $id );
+	$original_path = wp_get_original_image_path( $id );
+	$original_size = $original_path && is_readable( $original_path ) ? wp_getimagesize( $original_path ) : false;
+	if ( $original_url && $original_size && $original_size[0] > $full[1] ) {
+		$full = array( $original_url, $original_size[0], $original_size[1] );
+	}
+	return array(
+		'id' => $id, 'url' => $full[0], 'fullUrl' => $full[0], 'lightUrl' => $full[0],
+		'thumbUrl' => $full[0], 'width' => $full[1], 'height' => $full[2],
+		'alt' => (string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
+	);
+}
 
 /** Supply the current room's ordered ACF gallery to Kadence. */
 function stayora_room_gallery_images( $room_id ) {
@@ -215,23 +252,25 @@ function stayora_room_gallery_images( $room_id ) {
 		: get_post_meta( $room_id, 'room_gallery', true );
 	$images = array();
 	foreach ( is_array( $gallery ) ? $gallery : array() as $image ) {
-		$id = absint( is_array( $image ) ? ( $image['ID'] ?? $image['id'] ?? 0 ) : $image );
-		if ( ! $id || ! wp_attachment_is_image( $id ) || 'trash' === get_post_status( $id ) ) { continue; }
-		$full = wp_get_attachment_image_src( $id, 'full' );
-		if ( ! $full ) { continue; }
-		$original_url = wp_get_original_image_url( $id );
-		$original_path = wp_get_original_image_path( $id );
-		$original_size = $original_path && is_readable( $original_path ) ? wp_getimagesize( $original_path ) : false;
-		if ( $original_url && $original_size && $original_size[0] > $full[1] ) {
-			$full = array( $original_url, $original_size[0], $original_size[1] );
-		}
-		$images[] = array(
-			'id' => $id, 'url' => $full[0], 'fullUrl' => $full[0], 'lightUrl' => $full[0],
-			// Kadence may use thumbUrl as the slide source, so hero-capable data must retain the full image.
-			'thumbUrl' => $full[0],
-			'width' => $full[1], 'height' => $full[2],
-			'alt' => (string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
-		);
+		$image_data = stayora_room_attachment_image( is_array( $image ) ? ( $image['ID'] ?? $image['id'] ?? 0 ) : $image );
+		if ( $image_data ) { $images[] = $image_data; }
+	}
+	return $images;
+}
+
+/** Build the hero exclusively from this room's featured image and ACF gallery. */
+function stayora_room_hero_images( $room_id ) {
+	$featured_id = absint( get_post_thumbnail_id( $room_id ) );
+	$featured = stayora_room_attachment_image( $featured_id );
+	if ( ! $featured ) { return array(); }
+	$images = array( $featured );
+	$used = array( $featured_id => true );
+	foreach ( stayora_room_gallery_images( $room_id ) as $image ) {
+		$id = absint( $image['id'] ?? 0 );
+		if ( ! $id || isset( $used[ $id ] ) ) { continue; }
+		$images[] = $image;
+		$used[ $id ] = true;
+		if ( 3 === count( $images ) ) { break; }
 	}
 	return $images;
 }

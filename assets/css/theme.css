@@ -1068,7 +1068,7 @@ body.admin-bar:has(.stayora-services-page) .stayora-header { top:32px; }
  .stayora-services-programme .stayora-service-copy h2 { font-size:clamp(26px,6vw,32px); line-height:1.25; }
 }
 @media(prefers-reduced-motion:reduce) {
- :is(.stayora-services-hero-gallery,.stayora-rooms-hero-gallery) .splide__list { transition-duration:0s !important; }
+ :is(.stayora-services-hero-gallery,.stayora-rooms-hero-gallery,.stayora-room-hero-carousel) .splide__list { transition-duration:0s !important; }
 }
 @media(max-width:782px) { body.admin-bar:has(.stayora-services-page) .stayora-header { top:46px; } }
 
@@ -1105,12 +1105,13 @@ body.admin-bar:has(:is(.stayora-rooms-page,.stayora-single-room)) .stayora-heade
 .stayora-rooms-hero { position:relative; isolation:isolate; height:var(--wp--custom--stayora--rooms--hero-height); overflow:hidden; color:var(--wp--preset--color--white); background:var(--wp--preset--color--primary); }
 .stayora-rooms-hero-photo { position:absolute; inset:0; margin:0 !important; }
 .stayora-rooms-hero-photo img { display:block; width:100%; height:100%; object-fit:cover; }
-.stayora-room-hero-triptych { position:absolute; inset:0; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); margin:0 !important; }
-.stayora-room-hero-triptych figure { min-width:0; height:100%; margin:0; overflow:hidden; }
-.stayora-room-hero-triptych img { display:block; width:100%; height:100%; object-fit:cover; }
-.stayora-room-hero-triptych::after { content:''; position:absolute; inset:0; background:var(--wp--preset--gradient--hero-deep-shade); pointer-events:none; }
-.stayora-rooms-hero:not(:has(.stayora-rooms-hero-gallery,.stayora-room-hero-triptych))::after { content:''; position:absolute; inset:0; z-index:0; background:var(--wp--preset--gradient--hero-deep-shade); pointer-events:none; }
-.stayora-rooms-hero-copy { position:absolute; z-index:1; top:var(--wp--custom--stayora--rooms--hero-copy-top); left:50%; translate:-50% 0; width:min(818px,calc(100% - var(--wp--preset--spacing--48))); display:flex; flex-direction:column; align-items:center; gap:var(--wp--preset--spacing--16); margin:0; text-align:center; }
+.stayora-room-hero-carousel { position:absolute; inset:0; z-index:0; width:100%; height:100%; margin:0 !important; }
+.stayora-room-hero-carousel :is(.kb-gallery-ul,.kt-blocks-carousel,.splide__track,.splide__list,.splide__slide,.kadence-blocks-gallery-item,.kadence-blocks-gallery-item-inner,.kb-gallery-figure,.kb-gal-image-radius,.kb-gallery-image-contain) { height:100%; }
+.stayora-room-hero-carousel .kb-gallery-image-contain.kadence-blocks-gallery-intrinsic { position:relative; width:100%; height:100% !important; min-height:100%; padding-bottom:0 !important; }
+.stayora-room-hero-carousel .kb-gallery-image-contain.kadence-blocks-gallery-intrinsic > img { position:absolute !important; inset:0; display:block; width:100% !important; height:100% !important; object-fit:cover; }
+.stayora-room-hero-carousel::after { content:''; display:block; position:absolute; inset:0; z-index:2; background:var(--wp--preset--gradient--hero-deep-shade); pointer-events:none; }
+.stayora-rooms-hero:not(:has(.stayora-rooms-hero-gallery,.stayora-room-hero-carousel))::after { content:''; position:absolute; inset:0; z-index:0; background:var(--wp--preset--gradient--hero-deep-shade); pointer-events:none; }
+.stayora-rooms-hero-copy { position:absolute; z-index:3; top:var(--wp--custom--stayora--rooms--hero-copy-top); left:50%; translate:-50% 0; width:min(818px,calc(100% - var(--wp--preset--spacing--48))); display:flex; flex-direction:column; align-items:center; gap:var(--wp--preset--spacing--16); margin:0; text-align:center; }
 .stayora-rooms-hero-copy > * { margin:0; }
 .stayora-rooms-hero-copy .stayora-eyebrow { color:var(--wp--preset--color--gray-200); font-size:var(--wp--preset--font-size--body); line-height:24px; text-transform:none; }
 .stayora-rooms-hero-copy h1 { color:inherit; font-size:var(--wp--preset--font-size--hero); font-weight:500; line-height:1.042; }
@@ -1213,9 +1214,6 @@ body:has(.stayora-single-room) .stayora-footer-wave { margin-top:-29.5px !import
 @media (max-width:1024px) {
  .stayora-room-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
  .stayora-room-policies { grid-template-columns:1fr 1fr; gap:var(--wp--preset--spacing--32); }
-}
-@media (max-width:781px) {
- .stayora-room-hero-triptych figure:not(:first-child) { display:none; }
 }
 @media (max-width:700px) {
  .stayora-rooms-hero-copy { top:190px; }
@@ -1580,7 +1578,7 @@ body.stayora-overlay-header .stayora-header { position:absolute; inset:0 0 auto;
 
 
 /* Figma 1:1168 — shared Kadence hero pagination. */
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide ul.splide__pagination {
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide ul.splide__pagination {
   bottom: 49px !important;
   left: 50% !important;
   right: auto;
@@ -1591,8 +1589,8 @@ body.stayora-overlay-header .stayora-header { position:absolute; inset:0 0 auto;
   gap: var(--wp--preset--spacing--8);
   z-index: 3;
 }
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination > li { display: flex; margin: 0; }
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination .splide__pagination__page {
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination > li { display: flex; margin: 0; }
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination .splide__pagination__page {
   position: relative;
   display: block;
   width: 16px;
@@ -1607,10 +1605,10 @@ body.stayora-overlay-header .stayora-header { position:absolute; inset:0 0 auto;
   transform: none;
   transition: width .3s ease;
 }
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination .splide__pagination__page.is-active {
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination .splide__pagination__page.is-active {
   width: 44px;
 }
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination__page.is-active::before {
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination__page.is-active::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
@@ -1619,13 +1617,13 @@ body.stayora-overlay-header .stayora-header { position:absolute; inset:0 0 auto;
   border-radius: inherit;
   background: var(--wp--preset--color--gray-200);
 }
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination__page::after { content: ''; position: absolute; inset: -14px -4px; }
-:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination__page:focus-visible {
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination__page::after { content: ''; position: absolute; inset: -14px -4px; }
+:is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination__page:focus-visible {
   outline: 2px solid var(--wp--preset--color--white);
   outline-offset: 4px;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery) .splide__pagination .splide__pagination__page { transition: none; }
+  :is(.stayora-about-hero-gallery, .stayora-events-hero-gallery, .stayora-services-hero-gallery, .stayora-rooms-hero-gallery, .stayora-room-hero-carousel) .splide__pagination .splide__pagination__page { transition: none; }
 }
 
 /* Search behavior uses Stayora's existing hero and story cards. */

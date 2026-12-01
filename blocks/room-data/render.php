@@ -3,15 +3,20 @@ defined( 'ABSPATH' ) || exit;
 $room_id = stayora_room_context_id( $block );
 if ( ! $room_id || ! function_exists( 'get_field' ) ) { return; }
 if ( 'hero-gallery' === ( $attributes['view'] ?? '' ) ) {
-	$images = array_slice( stayora_room_gallery_images( $room_id ), 0, 3 );
-	if ( ! $images ) { return; }
-	echo '<div ' . get_block_wrapper_attributes( array( 'class' => 'stayora-room-hero-triptych' ) ) . '>';
-	foreach ( $images as $index => $image ) {
-		$image_attributes = array( 'loading' => 'eager' );
-		if ( 0 === $index ) { $image_attributes['fetchpriority'] = 'high'; }
-		echo '<figure>' . wp_get_attachment_image( $image['id'], 'full', false, $image_attributes ) . '</figure>';
-	}
-	echo '</div>';
+	$images = stayora_room_hero_images( $room_id );
+	if ( 3 !== count( $images ) || ! WP_Block_Type_Registry::get_instance()->is_registered( 'kadence/advancedgallery' ) ) { return; }
+	echo render_block( array(
+		'blockName' => 'kadence/advancedgallery',
+		'attrs' => array(
+			'kbVersion' => 2, 'uniqueID' => 'stayora-room-hero-carousel',
+			'type' => 'carousel', 'columns' => array( 3, 3, 3, 1, 1, 1 ),
+			'gutter' => array( 0, 0, 0 ), 'imageRatio' => 'port34',
+			'slidesScroll' => '1', 'autoPlay' => true, 'autoSpeed' => 5000, 'transSpeed' => 700,
+			'arrowStyle' => 'none', 'dotStyle' => 'light', 'showPauseButton' => false,
+			'linkTo' => 'none', 'imagesDynamic' => $images, 'className' => 'stayora-room-hero-carousel',
+		),
+		'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array(),
+	) );
 	return;
 }
 if ( 'hero-excerpt' === ( $attributes['view'] ?? '' ) ) {
