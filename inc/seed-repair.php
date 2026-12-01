@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const STAYORA_REPAIR_VERSION = '1';
+const STAYORA_REPAIR_VERSION = '2';
 
 /** The local Contact page layout, with the theme's icons and the given Contact Form 7 shortcode. */
 function stayora_seed_contact_content( $form_shortcode ) {
@@ -159,6 +159,7 @@ function stayora_repair_home() {
 function stayora_repair_about_story() {
 	$about = get_page_by_path( 'about', OBJECT, 'page' );
 	if ( ! $about || false !== strpos( $about->post_content, 'stayora-about-column' ) ) { return true; }
+	if ( ! is_readable( get_theme_file_path( 'assets/images/figma/Rectangle-91.png' ) ) ) { return false; }
 	$columns = stayora_seed_about_story_columns();
 	if ( ! $columns ) { return false; }
 	$content = preg_replace_callback( '/(<div class="wp-block-group stayora-about-gallery">)\s*(<\/div>)/', static fn( $m ) => $m[1] . $columns . $m[2], $about->post_content, 1, $count );
@@ -175,15 +176,24 @@ function stayora_repair_contact() {
 add_action( 'init', static function () {
 	if ( STAYORA_REPAIR_VERSION === get_option( 'stayora_repair_version' ) ) { return; }
 	if ( STAYORA_SEED_VERSION !== get_option( 'stayora_seed_version' ) || ! current_user_can( 'manage_options' ) ) { return; }
-	// The About story needs the photo copied from the local Media Library into the theme.
-	if ( ! is_readable( get_theme_file_path( 'assets/images/figma/Rectangle-91.png' ) ) ) { return; }
 	if ( ! stayora_seed_lock() ) { return; }
 	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 300 ); }
-	stayora_repair_services();
-	stayora_repair_room_icons();
-	stayora_repair_home();
-	stayora_repair_about_story();
-	stayora_repair_contact();
-	update_option( 'stayora_repair_version', STAYORA_REPAIR_VERSION, false );
+	// One step per page load: hosts stop long requests, and image imports are slow.
+	$steps = array(
+		'services' => 'stayora_repair_services',
+		'rooms' => 'stayora_repair_room_icons',
+		'home' => 'stayora_repair_home',
+		'about' => 'stayora_repair_about_story',
+		'contact' => 'stayora_repair_contact',
+	);
+	$done = (array) get_option( 'stayora_repair_steps', array() );
+	foreach ( $steps as $key => $callback ) {
+		if ( in_array( $key, $done, true ) ) { continue; }
+		if ( false === call_user_func( $callback ) ) { continue; }
+		$done[] = $key;
+		update_option( 'stayora_repair_steps', $done, false );
+		break;
+	}
+	if ( ! array_diff( array_keys( $steps ), $done ) ) { update_option( 'stayora_repair_version', STAYORA_REPAIR_VERSION, false ); }
 	delete_option( 'stayora_seed_lock' );
 }, 102 );
