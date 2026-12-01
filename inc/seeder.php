@@ -172,11 +172,33 @@ function stayora_seed_events() {
 	}
 }
 
+function stayora_seed_missing_requirements() {
+	$missing = array();
+	if ( ! function_exists( 'get_field' ) ) { $missing[] = 'Advanced Custom Fields'; }
+	if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'kadence/advancedgallery' ) ) { $missing[] = 'Kadence Blocks (kadence/advancedgallery)'; }
+	if ( ! post_type_exists( 'rooms' ) ) { $missing[] = 'Rooms post type'; }
+	if ( ! post_type_exists( 'event' ) ) { $missing[] = 'Event post type'; }
+	return $missing;
+}
+
+add_action( 'admin_notices', static function () {
+	if ( ! current_user_can( 'manage_options' ) || STAYORA_SEED_VERSION === get_option( 'stayora_seed_version' ) ) { return; }
+	$missing = get_option( 'stayora_seed_missing' );
+	if ( ! $missing ) { return; }
+	printf( '<div class="notice notice-warning"><p>%s</p></div>', esc_html( 'Stayora starter content is waiting for: ' . implode( ', ', (array) $missing ) ) );
+} );
+
 add_action( 'init', static function () {
-	if ( STAYORA_SEED_VERSION === get_option( 'stayora_seed_version' ) || STAYORA_SEED_VERSION !== get_option( 'stayora_seed_pending' ) ) { return; }
+	if ( STAYORA_SEED_VERSION === get_option( 'stayora_seed_version' ) ) { return; }
+	// Seed when activation flagged it, or on a fresh site that has no Home page yet (existing sites are left alone).
+	if ( STAYORA_SEED_VERSION !== get_option( 'stayora_seed_pending' ) && get_page_by_path( 'home', OBJECT, 'page' ) ) { return; }
 	// Keep the seed pending until both required plugins have registered their APIs.
-	$blocks = WP_Block_Type_Registry::get_instance();
-	if ( ! function_exists( 'get_field' ) || ! $blocks->is_registered( 'kadence/advancedgallery' ) || ! post_type_exists( 'rooms' ) || ! post_type_exists( 'event' ) ) { return; }
+	$missing = stayora_seed_missing_requirements();
+	if ( $missing ) { update_option( 'stayora_seed_missing', $missing, false ); return; }
+	delete_option( 'stayora_seed_missing' );
+	// Mark pending before work starts so an interrupted run resumes on the next request.
+	update_option( 'stayora_seed_pending', STAYORA_SEED_VERSION, false );
+	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 300 ); }
 	$home = stayora_seed_page( 'home', 'Home', array( 'home-hero','home-welcome','home-rooms','home-services','home-events','home-gallery','home-stories' ) );
 	stayora_seed_page( 'about', 'About', array( 'about-hero','about-intro','about-panorama','about-story','about-values' ) );
 	stayora_seed_page( 'services', 'Services', array( 'services-hero','services-list' ) );
