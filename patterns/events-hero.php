@@ -14,6 +14,7 @@ $gallery = '<!-- wp:kadence/advancedgallery ' . wp_json_encode( array(
 	'arrowStyle' => 'none',
 	'dotStyle' => 'light',
 	'linkTo' => 'none',
+	'imagesDynamic' => stayora_pattern_kadence_images( array( array( 'assets/images/figma/events-wedding-wide.png', 'Seaside wedding celebration' ), array( 'assets/images/figma/events-sunset-wide.png', 'Friends gathering on the beach at sunset' ) ) ),
 	'metadata' => array( 'name' => 'Events hero slideshow' ),
 	'className' => 'stayora-events-hero-gallery',
 ) ) . ' /-->';

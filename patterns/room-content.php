@@ -22,7 +22,7 @@
 </div><!-- /wp:group -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"metadata":[]} -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Learn More</a></div><!-- /wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Learn More</a></div><!-- /wp:button -->
 </div><!-- /wp:buttons -->
 </div><!-- /wp:group -->
 <!-- wp:group {"metadata":{"name":"Room facts"},"className":"stayora-room-facts","layout":{"type":"default"}} -->

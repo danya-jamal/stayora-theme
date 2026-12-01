@@ -24,6 +24,7 @@ $gallery_attrs = array(
 	'linkTo'         => 'media',
 	'lightbox'       => 'magnific',
 	'lightboxCaption'=> false,
+	'imagesDynamic' => stayora_pattern_kadence_images( array( array( 'assets/images/figma/imgRectangle70.webp', 'Stayora coastal view' ), array( 'assets/images/figma/imgRectangle71.webp', 'Relaxing beside the sea' ), array( 'assets/images/figma/imgRectangle73.webp', 'Stayora guest experience' ), array( 'assets/images/figma/imgRectangle74.png', 'Seaside architecture' ) ) ),
 );
 $gallery = '<!-- wp:kadence/advancedgallery ' . wp_json_encode( $gallery_attrs + array( 'kbVersion' => 2 ) ) . ' /-->';
 echo stayora_pattern_group(

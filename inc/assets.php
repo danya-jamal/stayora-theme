@@ -10,14 +10,57 @@ defined( 'ABSPATH' ) || exit;
  * placeholder and this filter supplies the current theme URI at render time.
  * This keeps assets working when WordPress is installed below the domain root.
  */
-function stayora_resolve_theme_file_uris( $html ) {
-	if ( false === strpos( $html, '{{STAYORA_THEME_FILE_URI}}' ) ) {
-		return $html;
+function stayora_url_placeholders() {
+	return array(
+		'{{STAYORA_HOME_URL}}'  => untrailingslashit( home_url() ),
+		'{{STAYORA_THEME_URI}}' => untrailingslashit( get_theme_file_uri() ),
+	);
+}
+
+function stayora_replace_url_placeholders( $value ) {
+	if ( is_array( $value ) ) {
+		foreach ( $value as $key => $nested ) {
+			$value[ $key ] = stayora_replace_url_placeholders( $nested );
+		}
+		return $value;
+	}
+	return is_string( $value ) ? strtr( $value, stayora_url_placeholders() ) : $value;
+}
+
+/** Resolve URL attributes before core and Kadence blocks sanitize them. */
+add_filter( 'render_block_data', function ( $parsed_block ) {
+	$block_name = $parsed_block['blockName'] ?? '';
+	$core_blocks = array( 'core/navigation-link', 'core/navigation-submenu', 'core/button', 'core/image' );
+	if ( str_starts_with( $block_name, 'kadence/' ) ) {
+		$parsed_block['attrs'] = stayora_replace_url_placeholders( $parsed_block['attrs'] ?? array() );
+		return $parsed_block;
+	}
+	if ( ! in_array( $block_name, $core_blocks, true ) ) {
+		return $parsed_block;
 	}
 
+	foreach ( array( 'url', 'href' ) as $attribute ) {
+		if ( isset( $parsed_block['attrs'][ $attribute ] ) ) {
+			$parsed_block['attrs'][ $attribute ] = stayora_replace_url_placeholders( $parsed_block['attrs'][ $attribute ] );
+		}
+	}
+
+	return $parsed_block;
+}, 5 );
+
+/** Resolve placeholders present in saved inner HTML and legacy content. */
+function stayora_resolve_theme_file_uris( $html ) {
+	$replacements = array_map( 'esc_url', stayora_url_placeholders() );
+	$html = str_replace(
+		array_keys( $replacements ),
+		array_values( $replacements ),
+		$html
+	);
+	$legacy = '/wp-content/themes/stayora-theme/';
+	$theme  = trailingslashit( get_theme_file_uri() );
 	return str_replace(
-		'{{STAYORA_THEME_FILE_URI}}',
-		esc_url( untrailingslashit( get_theme_file_uri() ) ),
+		array( '="' . $legacy, "='" . $legacy ),
+		array( '="' . esc_url( $theme ), "='" . esc_url( $theme ) ),
 		$html
 	);
 }
@@ -105,13 +148,18 @@ add_filter( 'render_block_data', function ( $parsed ) {
  return $parsed;
 } );
 
-/** Render the current theme header even when an older saved template part exists. */
+/** Render portable theme parts even when older database copies still exist. */
 add_filter( 'render_block', function ( $html, $block ) {
-	if ( 'core/template-part' !== ( $block['blockName'] ?? '' ) || 'header' !== ( $block['attrs']['slug'] ?? '' ) ) {
+	if ( 'core/template-part' !== ( $block['blockName'] ?? '' ) ) {
 		return $html;
 	}
-	$markup = file_get_contents( get_theme_file_path( 'parts/header.html' ) );
-	return false === $markup ? $html : '<header class="wp-block-template-part">' . do_blocks( $markup ) . '</header>';
+	$slug = $block['attrs']['slug'] ?? '';
+	$parts = array( 'header' => 'header', 'footer' => 'footer', 'mobile-menu' => 'div' );
+	if ( ! isset( $parts[ $slug ] ) ) { return $html; }
+	$markup = file_get_contents( get_theme_file_path( 'parts/' . $slug . '.html' ) );
+	if ( false === $markup ) { return $html; }
+	$tag = $parts[ $slug ];
+	return '<' . $tag . ' class="wp-block-template-part">' . do_blocks( $markup ) . '</' . $tag . '>';
 }, 10, 2 );
 
 /** Discover above-the-fold fonts before CSS parsing to prevent a late type-size swap. */

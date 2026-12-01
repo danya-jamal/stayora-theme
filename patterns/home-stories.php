@@ -10,7 +10,7 @@ $intro = stayora_pattern_group(
 	stayora_pattern_paragraph( __( 'Blog / News', 'stayora-theme' ), 'stayora-eyebrow' ) .
 	stayora_pattern_heading( __( 'Insights, Travel Notes & Coastal Lore', 'stayora-theme' ), 2 ) .
 	stayora_pattern_paragraph( __( 'Curated reads on mindful travel, local culture, secret coves, and the art of seaside relaxation.', 'stayora-theme' ) ) .
-	stayora_pattern_button( __( 'Explore More', 'stayora-theme' ), wp_make_link_relative( home_url( '/blog/' ) ), 'stayora-outline' )
+	stayora_pattern_button( __( 'Explore More', 'stayora-theme' ), home_url( '/blog/' ), 'stayora-outline' )
 );
 echo '<!-- wp:group {"tagName":"section","metadata":{"name":"Coastal stories"},"className":"stayora-home-stories stayora-section-wrap","layout":{"type":"default"}} --><section class="wp-block-group stayora-home-stories stayora-section-wrap">' . $intro;
 ?>

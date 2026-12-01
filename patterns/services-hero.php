@@ -6,7 +6,7 @@
  */
 $gallery = '<!-- wp:kadence/advancedgallery ' . wp_json_encode( array(
  'kbVersion' => 2, 'uniqueID' => 'stayora-services-hero', 'type' => 'slider', 'slideType' => 'slide', 'transSpeed' => 500,
- 'autoPlay' => false, 'arrowStyle' => 'none', 'dotStyle' => 'light', 'linkTo' => 'none', 'metadata' => array( 'name' => 'Services hero slideshow' ), 'className' => 'stayora-services-hero-gallery',
+ 'autoPlay' => false, 'arrowStyle' => 'none', 'dotStyle' => 'light', 'linkTo' => 'none', 'imagesDynamic' => stayora_pattern_kadence_images( array( array( 'assets/images/figma/services-dining.png', 'Coastal dining at Stayora' ), array( 'assets/images/figma/services-yachting.png', 'Yachting beside the coast' ) ) ), 'metadata' => array( 'name' => 'Services hero slideshow' ), 'className' => 'stayora-services-hero-gallery',
 ) ) . ' /-->';
 $copy = stayora_pattern_group( 'Services hero copy', 'stayora-services-hero-copy',
  stayora_pattern_paragraph( 'Our Services', 'stayora-eyebrow' ) .
