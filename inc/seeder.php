@@ -154,6 +154,30 @@ function stayora_seed_rooms() {
 	}
 }
 
+function stayora_seed_event_gallery_alts() {
+	return array(
+		'imgImage19.png' => 'Seaside wedding table with flowers and glassware',
+		'imgImage20.png' => 'Cocktails and a plated dessert',
+		'events-yoga-detail.png' => 'Blue cocktail with a lime garnish beside a sunlit pool',
+		'events-yoga-closeup.png' => 'Meditation at the water’s edge at sunset',
+	);
+}
+
+/** Build the core Gallery block that the single event template renders as its slider. */
+function stayora_seed_event_gallery_block( $files ) {
+	$alts = stayora_seed_event_gallery_alts();
+	$inner = '';
+	foreach ( $files as $file ) {
+		$alt = $alts[ $file ] ?? '';
+		$id = stayora_seed_attachment( 'assets/images/figma/' . $file, $alt );
+		if ( ! $id ) { continue; }
+		$src = wp_get_attachment_image_url( $id, 'full' );
+		$inner .= '<!-- wp:image {"id":' . $id . ',"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/></figure><!-- /wp:image -->';
+	}
+	if ( ! $inner ) { return ''; }
+	return '<!-- wp:gallery {"linkTo":"none","className":"stayora-editable-event-gallery","metadata":{"name":"Event gallery"}} --><figure class="wp-block-gallery has-nested-images columns-default is-cropped stayora-editable-event-gallery">' . $inner . '</figure><!-- /wp:gallery -->' . "\n\n";
+}
+
 function stayora_seed_events() {
 	$events = array(
 		array('slug'=>'seaside-wedding','title'=>'Seaside Wedding','date'=>'2026-01-01 12:00:00','text'=>'Exchange vows where golden sands meet crystal waters under a blanket of sunset hues.','wide'=>'events-wedding-wide.png','gallery'=>array('imgImage19.png'),'schedule'=>'','measure'=>'compact','framing'=>'cover'),
@@ -163,7 +187,7 @@ function stayora_seed_events() {
 	);
 	foreach ( $events as $index => $event ) {
 		if ( get_page_by_path( $event['slug'], OBJECT, 'event' ) ) { continue; }
-		$id = wp_insert_post( array( 'post_type'=>'event','post_status'=>'publish','post_name'=>$event['slug'],'post_title'=>$event['title'],'post_excerpt'=>$event['text'],'post_content'=>'<!-- wp:paragraph --><p>' . esc_html( $event['text'] ) . '</p><!-- /wp:paragraph -->','post_date'=>$event['date'],'menu_order'=>$index + 1 ), true );
+		$id = wp_insert_post( wp_slash( array( 'post_type'=>'event','post_status'=>'publish','post_name'=>$event['slug'],'post_title'=>$event['title'],'post_excerpt'=>$event['text'],'post_content'=>stayora_seed_event_gallery_block( $event['gallery'] ) . '<!-- wp:paragraph --><p>' . esc_html( $event['text'] ) . '</p><!-- /wp:paragraph -->','post_date'=>$event['date'],'menu_order'=>$index + 1 ) ), true );
 		if ( is_wp_error( $id ) ) { continue; }
 		$featured = stayora_seed_attachment( 'assets/images/figma/' . $event['wide'], $event['title'] ); if ( $featured ) { set_post_thumbnail( $id, $featured ); }
 		$gallery = array_map( static fn( $file ) => stayora_seed_attachment( 'assets/images/figma/' . $file ), $event['gallery'] );
@@ -276,3 +300,24 @@ add_action( 'init', static function () {
 	update_option( 'stayora_seed_posts_version', '1', false );
 	delete_option( 'stayora_seed_lock' );
 }, 100 );
+
+// One-time repair for sites seeded before event content included its gallery slider.
+add_action( 'init', static function () {
+	if ( '1' === get_option( 'stayora_seed_event_gallery_version' ) ) { return; }
+	if ( STAYORA_SEED_VERSION !== get_option( 'stayora_seed_version' ) || ! post_type_exists( 'event' ) ) { return; }
+	if ( ! stayora_seed_lock() ) { return; }
+	$galleries = array(
+		'seaside-wedding' => array( 'imgImage19.png' ),
+		'curated-dining-affairs' => array( 'imgImage20.png' ),
+		'beachfront-yoga' => array( 'events-yoga-closeup.png' ),
+		'curated-dining-affairs-sunset' => array( 'imgImage20.png', 'events-yoga-detail.png' ),
+	);
+	foreach ( $galleries as $slug => $files ) {
+		$post = get_page_by_path( $slug, OBJECT, 'event' );
+		if ( ! $post || false !== strpos( $post->post_content, 'stayora-editable-event-gallery' ) ) { continue; }
+		$gallery = stayora_seed_event_gallery_block( $files );
+		if ( $gallery ) { wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $gallery . $post->post_content ) ) ); }
+	}
+	update_option( 'stayora_seed_event_gallery_version', '1', false );
+	delete_option( 'stayora_seed_lock' );
+}, 101 );
