@@ -221,7 +221,9 @@ add_shortcode( 'stayora_services', 'stayora_render_services' );
 /** Keep existing inserted patterns dynamic without changing unrelated page blocks. */
 add_filter( 'render_block_core/group', function ( $html, $block ) {
 	$class_name = $block['attrs']['className'] ?? '';
-	if ( false !== strpos( $html, 'stayora-dynamic-service' ) ) {
+	// Skip groups that already render services, or that hold the [stayora_services] shortcode
+	// (shortcodes run after blocks, so the filter would otherwise add a second copy).
+	if ( false !== strpos( $html, 'stayora-dynamic-service' ) || false !== strpos( $html, '[stayora_services' ) ) {
 		return $html;
 	}
 
