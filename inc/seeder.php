@@ -210,3 +210,56 @@ add_action( 'init', static function () {
 		update_option( 'stayora_seed_version', STAYORA_SEED_VERSION, false ); delete_option( 'stayora_seed_pending' ); flush_rewrite_rules();
 	}
 }, 99 );
+
+function stayora_seed_posts() {
+	$posts = array(
+		array( 'slug' => 'the-art-of-a-perfect-coastal-weekend', 'title' => 'The Art of a Perfect Coastal Weekend', 'date' => '2026-11-01 07:35:15', 'cat' => array( 'Travel', 'travel' ), 'image' => 'stayora-story-1.png',
+			'extra' => array( array( 'assets/images/figma/imgRectangle70.webp', 'Sculptural seaside villa at sunset' ), array( 'assets/images/figma/imgRectangle71.webp', 'Villas along the water at dusk' ) ),
+			'text' => array( 'A weekend by the ocean does not need a packed itinerary. Slow mornings, time outdoors, and unplanned moments can make a short stay feel wonderfully long.', 'Let the shoreline set the pace. Start with breakfast, leave space for a walk, and choose the moments that help you rest.' ) ),
+		array( 'slug' => 'seven-hidden-gems-along-the-coast', 'title' => 'Seven Hidden Gems Along the Coast', 'date' => '2026-10-31 07:35:16', 'cat' => array( 'Local Guide', 'local-guide' ), 'image' => 'stayora-story-2.png',
+			'text' => array( 'There is more to the coast than its famous beaches. Look for quiet viewpoints, paths by the water, and places where the landscape is the main attraction.', 'The best discoveries often come from slowing down and noticing what is nearby. Ask a local for a favorite stretch of shore before you set out.' ) ),
+		array( 'slug' => 'how-to-start-your-morning-by-the-sea', 'title' => 'How to Start Your Morning by the Sea', 'date' => '2026-10-30 07:35:16', 'cat' => array( 'Wellness', 'wellness' ), 'image' => 'stayora-story-3.png',
+			'text' => array( 'Wake with the sound of the sea, enjoy a fresh breakfast, and move through the morning at your own pace.', 'A little time outside can turn an ordinary morning into a memorable part of the trip. Take the view in before making plans for the day.' ) ),
+		array( 'slug' => 'from-local-shores-to-your-table', 'title' => 'From Local Shores to Your Table', 'date' => '2026-10-29 07:35:17', 'cat' => array( 'Local Guide', 'local-guide' ), 'image' => 'stayora-story-4.png',
+			'text' => array( 'Coastal dining invites you to slow down and enjoy the setting as much as the meal.', 'Gather around the table, enjoy seasonal flavors, and make room for conversation. The simplest meals are often the ones you remember.' ) ),
+		array( 'slug' => 'the-best-places-to-watch-sunset', 'title' => 'The Best Places to Watch Sunset', 'date' => '2026-10-28 07:35:17', 'cat' => array( 'Travel', 'travel' ), 'image' => 'stayora-story-5.png',
+			'text' => array( 'There is something about watching the sun disappear over the water. A quiet shoreline can be all you need.', 'Arrive a little early, find a comfortable spot, and let the light change around you. It is a gentle way to close the day.' ) ),
+		array( 'slug' => 'simple-ways-to-make-your-stay-restful', 'title' => 'Simple Ways to Make Your Stay Restful', 'date' => '2026-10-27 07:35:17', 'cat' => array( 'Wellness', 'wellness' ), 'image' => 'stayora-story-6.png',
+			'text' => array( 'From quiet afternoons to ocean walks and uninterrupted sleep, a restful stay begins with giving yourself permission to pause.', 'Keep your plans light. Make time for the moments that leave you feeling refreshed, whether that means a walk, a book, or simply looking out to sea.' ) ),
+	);
+	foreach ( $posts as $post ) {
+		if ( get_page_by_path( $post['slug'], OBJECT, 'post' ) ) { continue; }
+		$sources = array_merge( array( array( 'assets/images/stories/' . $post['image'], $post['title'] ) ), $post['extra'] ?? array() );
+		$images = array_values( array_filter( array_map( static fn( $image ) => stayora_seed_kadence_image( $image[0], $image[1] ), $sources ) ) );
+		$gallery = array(
+			'kbVersion' => 2, 'uniqueID' => 'stayora-post-gallery', 'type' => 'slider', 'slideType' => 'slide', 'transSpeed' => 420,
+			'autoPlay' => false, 'arrowStyle' => 'none', 'dotStyle' => 'dark', 'linkTo' => 'media', 'lightbox' => 'none',
+			'className' => 'stayora-post-gallery', 'metadata' => array( 'name' => 'Story image gallery' ),
+			'ids' => array_column( $images, 'id' ), 'imagesDynamic' => $images,
+		);
+		$content = serialize_block( array( 'blockName' => 'kadence/advancedgallery', 'attrs' => $gallery, 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) ) . "\n\n";
+		foreach ( $post['text'] as $paragraph ) {
+			$content .= '<!-- wp:paragraph --><p>' . esc_html( $paragraph ) . '</p><!-- /wp:paragraph -->';
+		}
+		$term = term_exists( $post['cat'][1], 'category' );
+		if ( ! $term ) { $term = wp_insert_term( $post['cat'][0], 'category', array( 'slug' => $post['cat'][1] ) ); }
+		$term_id = is_wp_error( $term ) ? 0 : (int) ( is_array( $term ) ? $term['term_id'] : $term );
+		$id = wp_insert_post( wp_slash( array(
+			'post_type' => 'post', 'post_status' => 'publish', 'post_name' => $post['slug'], 'post_title' => $post['title'],
+			'post_excerpt' => $post['text'][0], 'post_date' => $post['date'], 'post_content' => $content,
+			'post_category' => $term_id ? array( $term_id ) : array(),
+		) ), true );
+		if ( ! is_wp_error( $id ) && $images ) { set_post_thumbnail( $id, $images[0]['id'] ); }
+	}
+}
+
+add_action( 'init', static function () {
+	if ( '1' === get_option( 'stayora_seed_posts_version' ) ) { return; }
+	// Runs only after the main seed has finished on this site, so existing local sites are untouched.
+	if ( STAYORA_SEED_VERSION !== get_option( 'stayora_seed_version' ) ) { return; }
+	if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'kadence/advancedgallery' ) ) { return; }
+	if ( ! is_readable( get_theme_file_path( 'assets/images/stories/stayora-story-1.png' ) ) ) { return; }
+	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 300 ); }
+	stayora_seed_posts();
+	update_option( 'stayora_seed_posts_version', '1', false );
+}, 100 );
